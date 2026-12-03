@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: payment-reconciliation-service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  aws:
+    endpoint: ${APP_AWS_ENDPOINT:http://localhost:4566}
+    region: ${APP_AWS_REGION:us-east-1}
+    access-key: test
+    secret-key: test
+    create-resources: true
+  queue:
+    name: payment-events
+    dlq-name: payment-events-dlq
+    # A message that fails this many times is moved to the DLQ by SQS.
+    max-receive-count: 3
+    # How long a failed message stays invisible before SQS redelivers it.
+    visibility-timeout-seconds: 5
+  tables:
+    invoices: invoices
+    processed-events: processed-events
+  consumer:
+    concurrency: 4
+    wait-seconds: 5
+  reconciliation:
+    # How many times to re-read and retry when another consumer updated the invoice first.
+    max-version-retries: 5
+    # Fraction of messages that fail on purpose, to demo retries and the DLQ. 0.0 = off.
+    failure-rate: ${APP_FAILURE_RATE:0.0}

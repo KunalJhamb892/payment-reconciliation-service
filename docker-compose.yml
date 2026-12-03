@@ -1,0 +1,24 @@
+services:
+  localstack:
+    image: localstack/localstack:3.5
+    environment:
+      SERVICES: sqs,dynamodb
+    ports:
+      - "4566:4566"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:4566/_localstack/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      localstack:
+        condition: service_healthy
+    environment:
+      APP_AWS_ENDPOINT: http://localstack:4566
+      # Set to e.g. 0.3 to make 30% of messages fail and watch retries and the DLQ.
+      APP_FAILURE_RATE: ${APP_FAILURE_RATE:-0.0}
+    ports:
+      - "8080:8080"
