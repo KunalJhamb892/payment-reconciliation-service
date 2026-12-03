@@ -1,6 +1,6 @@
 # payment-reconciliation-service
 
-[![CI](https://github.com/GITHUB_USERNAME/payment-reconciliation-service/actions/workflows/ci.yml/badge.svg)](https://github.com/GITHUB_USERNAME/payment-reconciliation-service/actions/workflows/ci.yml)
+[![CI](https://github.com/KunalJhamb892/payment-reconciliation-service/actions/workflows/ci.yml/badge.svg)](https://github.com/KunalJhamb892/payment-reconciliation-service/actions/workflows/ci.yml)
 
 An event-driven payment reconciliation pipeline on **SQS + DynamoDB** that stays correct when messages are
 **duplicated**, **retried**, and **processed by several consumers at once**.
